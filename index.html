@@ -19,7 +19,7 @@ button.danger{background:#381d1d;border-color:#6c3434}.tab.active{background:var
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px;margin:12px 0}
 h1,h2,h3{margin:5px 0 12px}h1{font-size:22px}h2{font-size:18px;color:var(--gold)}h3{font-size:15px}
 label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}
-input,select,textarea{width:100%;padding:11px;border-radius:9px;border:1px solid #494949;background:#101010;color:var(--txt);font:inherit}
+input,select,textarea{width:100%;padding:11px;border-radius:9px;border:1px solid #494949;background:#101010;color:var(--txt);font:inherit;pointer-events:auto;touch-action:manipulation;user-select:text;-webkit-user-select:text;-webkit-appearance:none;appearance:none}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .small{font-size:12px;color:var(--muted)}.result{font-size:25px;font-weight:850;color:var(--gold)}.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.hidden{display:none!important}
@@ -32,7 +32,7 @@ hr{border:0;border-top:1px solid #333;margin:14px 0}
 #quotePaper .small{color:#555}
 @media(max-width:520px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{grid-template-columns:repeat(2,1fr)}}
 @media print{body{background:white;color:#111}header,main>.nav,.no-print,#appViews{display:none!important}#printView{display:block!important}#quotePaper{border:0;border-radius:0;padding:0}body{margin:0} @page{size:A4;margin:14mm}}
-</style>
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px} input,textarea{font-size:16px}\n</style>
 </head>
 <body>
 <header><div class="brand">RIC’ODÉCOR PRO</div><div class="sub">MESURE • MATÉRIAUX • DEVIS • CLIENTS</div></header>
@@ -45,6 +45,7 @@ hr{border:0;border-top:1px solid #333;margin:14px 0}
 <button class="tab" data-view="catalog">Catalogue</button>
 <button class="tab" data-view="video">Vidéo chantier</button>
 <button class="tab" data-view="backup">Sauvegarde</button>
+<button class="tab" data-view="company">Mon entreprise</button>
 </div>
 <div id="appViews">
 <section id="home" class="view">
@@ -56,7 +57,20 @@ hr{border:0;border-top:1px solid #333;margin:14px 0}
  <button onclick="show('catalog')">Produits et rendements</button>
  </div></div>
  <div class="panel"><h2>Important pour les mesures vidéo</h2><p>La vidéo peut être jointe au chantier, mais cette version ne déduit pas encore automatiquement les dimensions d'une pièce à partir des images. Pour un calcul fiable, saisir les dimensions ou utiliser une mesure de référence et vérifier sur place.</p></div>
- <div class="panel"><h2>Coordonnées sur les devis</h2><p>RIC’ODÉCOR • +228 9118 2096 • +228 9718 4935</p><p class="small">Le logo officiel pourra être ajouté lorsque tu nous fourniras son fichier image.</p></div>
+ <div class="panel"><h2>Coordonnées sur les devis</h2><p>Les coordonnées affichées sur les devis sont celles enregistrées dans « Mon entreprise ».</p><button onclick="show('company')">Configurer mon entreprise</button></div>
+</section>
+
+
+<section id="company" class="view hidden">
+ <div class="panel"><h1>Mon entreprise</h1><p class="small">Chaque utilisateur peut enregistrer ses propres coordonnées. Elles restent sur cet appareil et fonctionnent hors connexion.</p>
+ <label>Nom de l’entreprise / artisan</label><input id="bizName" placeholder="Ex. Mon atelier de peinture">
+ <label>Téléphone</label><input id="bizPhone" type="tel" placeholder="Numéro professionnel">
+ <label>Adresse / ville</label><input id="bizAddress" placeholder="Adresse ou ville">
+ <label>E-mail (facultatif)</label><input id="bizEmail" type="email" placeholder="Adresse e-mail">
+ <label>Logo (facultatif)</label><input id="bizLogoFile" type="file" accept="image/*">
+ <img id="bizLogoPreview" alt="Aperçu du logo" class="hidden" style="max-width:140px;max-height:100px;object-fit:contain;margin-top:10px;background:#fff;padding:6px;border-radius:6px">
+ <div class="actions"><button class="primary" onclick="saveCompany()">Enregistrer mes coordonnées</button><button class="secondary" onclick="clearCompanyLogo()">Retirer le logo</button></div>
+ <p id="companyStatus" class="small">Les informations seront utilisées sur les prochains devis PDF.</p></div>
 </section>
 
 <section id="calc" class="view hidden">
@@ -215,7 +229,12 @@ function calculate(){
  $('calcResult').innerHTML=`<h2>Résultat du calcul</h2><div class="result">${total.toLocaleString('fr-FR')} FCFA</div><p class="small">Surface prise en compte pour la main-d'œuvre : ${laborArea.toFixed(2)} m²</p>${lines.map(s=>`<h3>${s.section}</h3><table><tr><th>Désignation</th><th>Quantité</th><th>Montant</th></tr>${s.items.map(i=>`<tr><td>${i[0]}</td><td>${i[1]}</td><td>${money(i[2])}</td></tr>`).join('')}</table>`).join('')}<hr><p>Matériaux : <b>${money(materials)}</b></p><p>Main-d'œuvre : <b>${money(labor)}</b></p><p>Autres matériaux : <b>${money(other)}</b></p><p>Frais supplémentaires : <b>${money(extras)}</b></p><h2>Total : ${money(total)}</h2><button class="primary" onclick="previewQuote()">Prévisualiser le devis PDF</button>`;
 }
 function safe(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function quoteHTML(q){return `<div class="row"><div><h2 style="margin:0">RIC’ODÉCOR</h2><div>Peinture • Décoration • Finitions</div><div>Tél. +228 9118 2096 / +228 9718 4935</div></div><div style="text-align:right"><b>DEVIS</b><br>N° ${safe(q.id)}<br>Date : ${safe(q.date)}</div></div><hr><h3>INFORMATIONS CLIENT</h3><p>Client : ${safe(q.client)}<br>Téléphone : ${safe(q.phone)}<br>Chantier : ${safe(q.address)}</p><h3>${safe(q.category)}</h3>${q.product?'<p>Produit : '+safe(q.product)+'</p>':''}${q.lines.map(s=>`<h3>${safe(s.section)}</h3><table><tr><th>Désignation</th><th>Quantité</th><th>Montant</th></tr>${s.items.map(i=>`<tr><td>${safe(i[0])}</td><td>${safe(i[1])}</td><td>${money(i[2])}</td></tr>`).join('')}</table>`).join('')}<h3>RÉCAPITULATIF FINANCIER</h3><table><tr><td>Matériaux</td><td>${money(q.materials)}</td></tr><tr><td>Main-d'œuvre</td><td>${money(q.labor)}</td></tr><tr><td>Autres matériaux</td><td>${money(q.other)}</td></tr><tr><td>Frais supplémentaires</td><td>${money(q.extras)}</td></tr><tr><th>TOTAL GÉNÉRAL</th><th>${money(q.total)}</th></tr></table><p><b>Observations :</b> ${safe(q.notes)}</p><p style="margin-top:45px">Signature du client : ____________________ <span style="float:right">Signature RIC’ODÉCOR : ____________________</span></p><p class="small">Devis estimatif. Les quantités sont à confirmer après vérification des supports et des fiches techniques des produits.</p>`}
+function quoteHTML(q){const b=read('company',{});const bizName=b.name||'Entreprise / artisan';const logo=b.logo?`<img src="${b.logo}" alt="Logo" style="max-width:100px;max-height:75px;object-fit:contain">`:'';const details=[b.phone?`Tél. ${safe(b.phone)}`:'',b.address?safe(b.address):'',b.email?safe(b.email):''].filter(Boolean).join('<br>');return `<div class="row"><div>${logo}<h2 style="margin:0">${safe(bizName)}</h2><div>Peinture • Décoration • Finitions</div><div>${details}</div></div><div style="text-align:right"><b>DEVIS</b><br>N° ${safe(q.id)}<br>Date : ${safe(q.date)}</div></div><hr><h3>INFORMATIONS CLIENT</h3><p>Client : ${safe(q.client)}<br>Téléphone : ${safe(q.phone)}<br>Chantier : ${safe(q.address)}</p><h3>${safe(q.category)}</h3>${q.product?'<p>Produit : '+safe(q.product)+'</p>':''}${q.lines.map(s=>`<h3>${safe(s.section)}</h3><table><tr><th>Désignation</th><th>Quantité</th><th>Montant</th></tr>${s.items.map(i=>`<tr><td>${safe(i[0])}</td><td>${safe(i[1])}</td><td>${money(i[2])}</td></tr>`).join('')}</table>`).join('')}<h3>RÉCAPITULATIF FINANCIER</h3><table><tr><td>Matériaux</td><td>${money(q.materials)}</td></tr><tr><td>Main-d'œuvre</td><td>${money(q.labor)}</td></tr><tr><td>Autres matériaux</td><td>${money(q.other)}</td></tr><tr><td>Frais supplémentaires</td><td>${money(q.extras)}</td></tr><tr><th>TOTAL GÉNÉRAL</th><th>${money(q.total)}</th></tr></table><p><b>Observations :</b> ${safe(q.notes)}</p><p style="margin-top:45px">Signature du client : ____________________ <span style="float:right">Signature ${safe(bizName)} : ____________________</span></p><p class="small">Devis estimatif. Les quantités sont à confirmer après vérification des supports et des fiches techniques des produits.</p>`}
+function loadCompany(){const b=read('company',{});$('bizName').value=b.name||'';$('bizPhone').value=b.phone||'';$('bizAddress').value=b.address||'';$('bizEmail').value=b.email||'';if(b.logo){$('bizLogoPreview').src=b.logo;$('bizLogoPreview').classList.remove('hidden')}else{$('bizLogoPreview').classList.add('hidden')}}
+function saveCompany(){const old=read('company',{});const b={name:$('bizName').value.trim(),phone:$('bizPhone').value.trim(),address:$('bizAddress').value.trim(),email:$('bizEmail').value.trim(),logo:old.logo||''};if(!b.name){alert('Saisis le nom de ton entreprise ou ton nom professionnel.');return}write('company',b);$('companyStatus').textContent='Coordonnées enregistrées sur cet appareil.';alert('Coordonnées de l’entreprise enregistrées. Elles apparaîtront sur les prochains devis PDF.');}
+function clearCompanyLogo(){const b=read('company',{});b.logo='';write('company',b);$('bizLogoFile').value='';$('bizLogoPreview').classList.add('hidden')}
+$('bizLogoFile').addEventListener('change',()=>{const f=$('bizLogoFile').files[0];if(!f)return;if(!f.type.startsWith('image/')){alert('Choisis un fichier image.');return}if(f.size>900000){alert('Le logo doit faire moins de 900 Ko pour éviter de saturer le stockage du téléphone.');$('bizLogoFile').value='';return}const r=new FileReader();r.onload=()=>{const b=read('company',{});b.logo=r.result;write('company',b);$('bizLogoPreview').src=r.result;$('bizLogoPreview').classList.remove('hidden')};r.readAsDataURL(f)});
+
 function previewQuote(){if(!latestQuote)calculate();$('appViews').classList.add('hidden');$('printView').classList.remove('hidden');$('quotePaper').innerHTML=quoteHTML(latestQuote)}
 function saveQuote(){if(!latestQuote)calculate();let a=read('quotes');a.unshift(latestQuote);write('quotes',a);alert('Devis enregistré sur cet appareil.');renderLists()}
 function addClient(){let name=$('cName').value.trim();if(!name){alert('Saisis le nom du client.');return}let a=read('clients');a.push({name,phone:$('cPhone').value,address:$('cAddress').value});write('clients',a);$('cName').value=$('cPhone').value=$('cAddress').value='';renderLists();alert('Client enregistré sur cet appareil.')}
@@ -228,10 +247,10 @@ function renderLists(){
 }
 function openSaved(i){let q=read('quotes')[i];$('appViews').classList.add('hidden');$('printView').classList.remove('hidden');$('quotePaper').innerHTML=quoteHTML(q)}
 function deleteQuote(i){let q=read('quotes');q.splice(i,1);write('quotes',q);renderLists()}
-function exportBackup(){const data={app:'RICODECOR_PRO',version:2,exportedAt:new Date().toISOString(),clients:read('clients'),quotes:read('quotes'),products:read('products')};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='RICODECOR_PRO_sauvegarde_'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(url)}
-function importBackup(){const f=$('backupFile').files[0];if(!f){alert('Choisis un fichier de sauvegarde JSON.');return}const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(d.app!=='RICODECOR_PRO'||!Array.isArray(d.clients)||!Array.isArray(d.quotes)||!Array.isArray(d.products))throw new Error('Format invalide');if(!confirm('Remplacer les clients, devis et produits actuellement enregistrés ?'))return;write('clients',d.clients);write('quotes',d.quotes);write('products',d.products);renderLists();alert('Sauvegarde restaurée avec succès.')}catch(e){alert('Fichier invalide ou incompatible. Aucune donnée modifiée.')}};r.readAsText(f)}
+function exportBackup(){const data={app:'RICODECOR_PRO',version:3,exportedAt:new Date().toISOString(),company:read('company',{}),clients:read('clients'),quotes:read('quotes'),products:read('products')};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='RICODECOR_PRO_sauvegarde_'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(url)}
+function importBackup(){const f=$('backupFile').files[0];if(!f){alert('Choisis un fichier de sauvegarde JSON.');return}const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(d.app!=='RICODECOR_PRO'||!Array.isArray(d.clients)||!Array.isArray(d.quotes)||!Array.isArray(d.products))throw new Error('Format invalide');if(!confirm('Remplacer les clients, devis et produits actuellement enregistrés ?'))return;write('clients',d.clients);write('quotes',d.quotes);write('products',d.products);if(d.company)write('company',d.company);loadCompany();renderLists();alert('Sauvegarde restaurée avec succès.')}catch(e){alert('Fichier invalide ou incompatible. Aucune donnée modifiée.')}};r.readAsText(f)}
 $('videoFile').addEventListener('change',()=>{$('videoInfo').textContent=$('videoFile').files[0]?`Vidéo sélectionnée : ${$('videoFile').files[0].name} (non envoyée, non analysée automatiquement)`:'Aucune vidéo sélectionnée.'});
-categoryChanged();renderLists();
+loadCompany();categoryChanged();renderLists();
 </script>
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(err => console.warn("Service worker non enregistré", err))); }</script>
 </body></html>
