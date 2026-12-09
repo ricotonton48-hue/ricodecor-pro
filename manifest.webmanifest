@@ -1,6 +1,5 @@
-
 {
-  "id": "./",
+  "id": "/",
   "name": "RIC’ODÉCOR PRO",
   "short_name": "RIC’ODÉCOR",
   "description": "Calculs de peinture, gestion des clients et devis professionnels.",
@@ -10,20 +9,9 @@
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#101010",
-  "theme_color": "#D6AD52",
+  "theme_color": "#171717",
   "icons": [
-    {
-      "src": "./icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
+    {"src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
   ]
 }
-
