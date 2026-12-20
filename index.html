@@ -8,13 +8,13 @@
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
 <title>RIC’ODÉCOR PRO</title>
 <style>
-:root{--bg:#101010;--panel:#1b1b1b;--line:#333;--gold:#d6ad58;--txt:#f5f2eb;--muted:#b9b4aa;--green:#76c69a}
+:root{--bg:#0b1424;--panel:#14233a;--line:#29415f;--gold:#ff7a18;--txt:#f5f8fc;--muted:#b9c7d8;--green:#76c69a}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
-header{background:#181818;border-bottom:1px solid #3a3020;padding:18px 16px;position:sticky;top:0;z-index:3}
-.brand{font-weight:900;letter-spacing:1.5px;color:var(--gold);font-size:21px}.sub{font-size:11px;color:var(--muted);letter-spacing:1px}
+header{background:#101e33;border-bottom:2px solid #ff7a18;padding:10px 16px;position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:12px}
+.brand{font-weight:900;letter-spacing:1px;color:#fff;font-size:21px}.sub{font-size:11px;color:var(--muted);letter-spacing:1px}
 main{max-width:850px;margin:auto;padding:16px}.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
-button,.tab{border:1px solid #4b402c;background:#24211b;color:var(--txt);padding:11px 12px;border-radius:10px;font-weight:650;cursor:pointer}
-button.primary{background:var(--gold);color:#17130b;border-color:var(--gold)}button.secondary{background:#252525;border-color:#444}
+button,.tab{border:1px solid #4b402c;background:#1d3553;color:var(--txt);padding:11px 12px;border-radius:10px;font-weight:650;cursor:pointer}
+button.primary{background:var(--gold);color:#111827;border-color:var(--gold)}button.secondary{background:#252525;border-color:#444}
 button.danger{background:#381d1d;border-color:#6c3434}.tab.active{background:var(--gold);color:#17130b}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px;margin:12px 0}
 h1,h2,h3{margin:5px 0 12px}h1{font-size:22px}h2{font-size:18px;color:var(--gold)}h3{font-size:15px}
@@ -35,7 +35,7 @@ hr{border:0;border-top:1px solid #333;margin:14px 0}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px} input,textarea{font-size:16px}\n</style>
 </head>
 <body>
-<header><div class="brand">RIC’ODÉCOR PRO</div><div class="sub">MESURE • MATÉRIAUX • DEVIS • CLIENTS</div></header>
+<header><img src="./icons/ricodecor-logo.png" alt="Logo Ric’odécor" style="width:54px;height:54px;object-fit:cover;border-radius:12px;border:2px solid #ff7a18"><div><div class="brand">RIC’ODÉCOR PRO</div><div class="sub">MESURE • MATÉRIAUX • DEVIS • CLIENTS</div></div></header>
 <main>
 <div class="nav no-print">
 <button class="tab active" data-view="home">Accueil</button>
@@ -103,7 +103,11 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-of
  </div>
  <label><input id="includeCeiling" type="checkbox" checked style="width:auto"> Inclure le plafond</label>
  <div class="grid">
-  <div><label>Prix peinture acrylique (FCFA/L)</label><input id="acrylicPrice" type="number" min="0" value="2500"></div>
+  <div><label>Prix peinture acrylique (FCFA/L de référence)</label><input id="acrylicPrice" type="number" min="0" value="2500"></div>
+  <div><label>Prix pot acrylique 1 L (FCFA)</label><input id="acrylicPack1" type="number" min="0" value="0"></div>
+  <div><label>Prix pot acrylique 5 L (FCFA)</label><input id="acrylicPack5" type="number" min="0" value="0"></div>
+  <div><label>Prix pot acrylique 10 L (FCFA)</label><input id="acrylicPack10" type="number" min="0" value="0"></div>
+  <div><label>Prix pot acrylique 20 L (FCFA)</label><input id="acrylicPack20" type="number" min="0" value="0"></div>
   <div><label>Prix sous-couche (FCFA/L)</label><input id="primerPrice" type="number" min="0" value="2200"></div>
   <div><label>Rendement sous-couche (m²/L)</label><input id="primerYield" type="number" min=".1" value="10"></div>
   <div><label>Nombre de couches sous-couche</label><input id="primerCoats" type="number" min="1" value="1"></div>
@@ -130,7 +134,11 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-of
   <div><label>Faces à peindre</label><select id="doorFaces"><option value="2">2 faces</option><option value="1">1 face</option></select></div>
   <div><label>Rendement peinture liquide (m²/L/couche)</label><input id="liquidYield" type="number" min=".1" value="8"></div>
   <div><label>Nombre de couches</label><input id="liquidCoats" type="number" min="1" value="2"></div>
-  <div><label>Prix peinture (FCFA/L)</label><input id="liquidPrice" type="number" min="0" value="4500"></div>
+  <div><label>Prix peinture liquide (FCFA/L de référence)</label><input id="liquidPrice" type="number" min="0" value="4500"></div>
+  <div><label>Prix pot liquide 1 L (FCFA)</label><input id="liquidPack1" type="number" min="0" value="0"></div>
+  <div><label>Prix pot liquide 5 L (FCFA)</label><input id="liquidPack5" type="number" min="0" value="0"></div>
+  <div><label>Prix pot liquide 10 L (FCFA)</label><input id="liquidPack10" type="number" min="0" value="0"></div>
+  <div><label>Prix pot liquide 20 L (FCFA)</label><input id="liquidPack20" type="number" min="0" value="0"></div>
   <div><label>Dilution prescrite (%)</label><input id="dilution" type="number" min="0" max="100" value="10"></div>
   <div><label>Prix diluant (FCFA/L)</label><input id="thinnerPrice" type="number" min="0" value="2500"></div>
   <div><label>Prix sous-couche / antirouille (FCFA/L)</label><input id="doorPrimerPrice" type="number" min="0" value="3500"></div>
@@ -212,6 +220,20 @@ const write=(k,v)=>localStorage.setItem('rico_'+k,JSON.stringify(v));
 function show(id){const target=$(id);if(!target){alert('Cette rubrique est indisponible.');return}document.querySelectorAll('.view').forEach(x=>x.classList.add('hidden'));$('appViews').classList.remove('hidden');$('printView').classList.add('hidden');target.classList.remove('hidden');document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.view===id));renderLists()}
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>show(b.dataset.view)));
 $('qDate').value=new Date().toISOString().slice(0,10);
+function potPlan(litres,prefix,pricePerL){
+ const sizes=[20,10,5,1];
+ const prices=sizes.map(size=>{const entered=num(prefix+'Pack'+size);return entered>0?entered:pricePerL*size});
+ let best=null;
+ const max20=Math.ceil(litres/20)+1,max10=Math.ceil(litres/10)+1,max5=Math.ceil(litres/5)+1,max1=Math.ceil(litres/1)+1;
+ for(let a=0;a<=max20;a++)for(let b=0;b<=max10;b++)for(let c=0;c<=max5;c++)for(let d=0;d<=max1;d++){
+  const volume=20*a+10*b+5*c+d;if(volume+1e-9<litres)continue;
+  const cost=a*prices[0]+b*prices[1]+c*prices[2]+d*prices[3];
+  const waste=volume-litres;
+  if(!best||cost<best.cost-1e-7||(Math.abs(cost-best.cost)<1e-7&&waste<best.waste))best={counts:{20:a,10:b,5:c,1:d},volume,cost,waste};
+ }
+ return best||{counts:{20:0,10:0,5:0,1:0},volume:0,cost:0,waste:0};
+}
+function planText(plan){return [20,10,5,1].filter(n=>plan.counts[n]>0).map(n=>plan.counts[n]+' pot(s) de '+n+' L').join(' + ')||'Aucun pot';}
 function categoryChanged(){let c=$('category').value;let other=c==='Autres travaux';$('roomPanel').classList.toggle('hidden',c.includes('Portes')||other);$('doorPanel').classList.toggle('hidden',c.includes('Chambres')||other);$('otherWorkPanel').classList.toggle('hidden',!other);if(c.includes('Maison complète')){$('roomPanel').classList.remove('hidden');$('doorPanel').classList.remove('hidden')}}
 function calculate(){
  const cat=$('category').value, roomOn=!$('roomPanel').classList.contains('hidden'), doorOn=!$('doorPanel').classList.contains('hidden');
@@ -220,12 +242,13 @@ function calculate(){
   const l=num('length'),w=num('width'),h=num('height'),open=num('openings');
   let wall=Math.max(0,2*(l+w)*h-open),ceil=$('includeCeiling').checked?l*w:0;area=wall+ceil;laborArea+=area;
   const paint= num('acrylicYield')?area*num('acrylicCoats')/num('acrylicYield'):0;
+  const acrylicPlan=potPlan(paint,'acrylic',num('acrylicPrice'));
   const primer= num('primerYield')?area*num('primerCoats')/num('primerYield'):0;
   lines.push({section:'LOT A – PEINTURE ACRYLIQUE / PIÈCES',items:[
    ['Surface murs',wall.toFixed(2)+' m²',0],['Surface plafond',ceil.toFixed(2)+' m²',0],
-   ['Peinture acrylique',paint.toFixed(2)+' L',paint*num('acrylicPrice')],
+   ['Peinture acrylique nécessaire',paint.toFixed(2)+' L',0],['Pots conseillés',planText(acrylicPlan)+' • reste '+acrylicPlan.waste.toFixed(2)+' L',acrylicPlan.cost],
    ['Sous-couche',primer.toFixed(2)+' L',primer*num('primerPrice')]
-  ]});materials+=paint*num('acrylicPrice')+primer*num('primerPrice');
+  ]});materials+=acrylicPlan.cost+primer*num('primerPrice');
  }
  if(cat==='Autres travaux'){
   const qty=num('workQty'),unitPrice=num('workUnitPrice'),subtotal=qty*unitPrice;customLabor=num('workLabor');
@@ -235,15 +258,16 @@ function calculate(){
  if(doorOn){
   let a=num('doorCount')*num('doorW')*num('doorH')*num('doorFaces');laborArea+=a;
   let p=num('liquidYield')?a*num('liquidCoats')/num('liquidYield'):0;
+  let liquidPlan=potPlan(p,'liquid',num('liquidPrice'));
   let thinner=p*num('dilution')/100;
   let pr=num('doorPrimerYield')?a/num('doorPrimerYield'):0;
   let prepCost=pr*num('doorPrimerPrice');
   lines.push({section:'LOT B – PORTES '+$('doorType').value.toUpperCase(),items:[
    ['Surface totale des portes',a.toFixed(2)+' m²',0],
-   ['Peinture liquide',p.toFixed(2)+' L',p*num('liquidPrice')],
+   ['Peinture liquide nécessaire',p.toFixed(2)+' L',0],['Pots conseillés',planText(liquidPlan)+' • reste '+liquidPlan.waste.toFixed(2)+' L',liquidPlan.cost],
    ['Diluant (selon dosage fabricant)',thinner.toFixed(2)+' L',thinner*num('thinnerPrice')],
    [$('doorType').value==='Métal'?'Antirouille / primaire métal':'Sous-couche bois',pr.toFixed(2)+' L',prepCost]
-  ]});materials+=p*num('liquidPrice')+thinner*num('thinnerPrice')+prepCost;
+  ]});materials+=liquidPlan.cost+thinner*num('thinnerPrice')+prepCost;
  }
  const labor=laborArea*num('laborRate')+customLabor,other=num('otherCost'),extras=num('extras'),total=materials+labor+other+extras;
  latestQuote={id:'RD-'+Date.now().toString().slice(-7),date:$('qDate').value,client:$('qClient').value,phone:$('qPhone').value,address:$('qAddress').value,category:cat,product:$('productName').value,notes:$('notes').value,lines,area:laborArea,materials,labor,other,extras,total};
@@ -257,8 +281,8 @@ function saveCompany(){const old=read('company',{});const b={name:$('bizName').v
 function clearCompanyLogo(){const b=read('company',{});b.logo='';write('company',b);$('bizLogoFile').value='';$('bizLogoPreview').classList.add('hidden')}
 $('bizLogoFile').addEventListener('change',()=>{const f=$('bizLogoFile').files[0];if(!f)return;if(!f.type.startsWith('image/')){alert('Choisis un fichier image.');return}if(f.size>900000){alert('Le logo doit faire moins de 900 Ko pour éviter de saturer le stockage du téléphone.');$('bizLogoFile').value='';return}const r=new FileReader();r.onload=()=>{const b=read('company',{});b.logo=r.result;write('company',b);$('bizLogoPreview').src=r.result;$('bizLogoPreview').classList.remove('hidden')};r.readAsDataURL(f)});
 
-function previewQuote(){if(!latestQuote)calculate();$('appViews').classList.add('hidden');$('printView').classList.remove('hidden');$('quotePaper').innerHTML=quoteHTML(latestQuote)}
-function saveQuote(){if(!latestQuote)calculate();let a=read('quotes');a.unshift(latestQuote);write('quotes',a);alert('Devis enregistré sur cet appareil.');renderLists()}
+function previewQuote(){calculate();$('appViews').classList.add('hidden');$('printView').classList.remove('hidden');$('quotePaper').innerHTML=quoteHTML(latestQuote)}
+function saveQuote(){calculate();let a=read('quotes');a.unshift(latestQuote);write('quotes',a);alert('Devis enregistré sur cet appareil.');renderLists()}
 function addClient(){let name=$('cName').value.trim();if(!name){alert('Saisis le nom du client.');return}let a=read('clients');a.push({name,phone:$('cPhone').value,address:$('cAddress').value});write('clients',a);$('cName').value=$('cPhone').value=$('cAddress').value='';renderLists();alert('Client enregistré sur cet appareil.')}
 function addProduct(){let brand=$('pBrand').value.trim(),name=$('pName').value.trim();if(!brand||!name){alert('Indique la marque et le produit.');return}let a=read('products');a.push({brand,name,type:$('pType').value,yield:$('pYield').value,price:$('pPrice').value});write('products',a);renderLists();alert('Produit ajouté au catalogue.')}
 function renderLists(){

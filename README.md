@@ -19,3 +19,6 @@ Important : ceci est une PWA, pas un APK. Les données sont conservées localeme
 - Les informations sont enregistrées localement sur le téléphone (fonctionnement hors connexion).
 - Les coordonnées et le logo configurés apparaissent sur les devis imprimés / PDF.
 - Les sauvegardes exportées incluent également le profil entreprise.
+
+
+Nouvelle identité visuelle : logo Ric’odécor bleu marine, orange et blanc. Les icônes Android 192x192 et 512x512 ainsi que le logo d’en-tête ont été actualisés.
